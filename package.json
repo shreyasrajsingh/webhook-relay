@@ -1,0 +1,22 @@
+{
+  "name": "webhook-relay",
+  "version": "1.0.0",
+  "description": "SQLite-backed webhook delivery gateway with HMAC-SHA256 signing, token-bucket rate limiting, and exponential-backoff retries",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "keywords": [
+    "webhook",
+    "sqlite",
+    "rate-limiter",
+    "hmac",
+    "backend",
+    "docker"
+  ],
+  "license": "MIT"
+}

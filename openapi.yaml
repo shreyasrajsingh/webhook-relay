@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: webhook-relay
+  version: 1.0.0
+  description: SQLite-backed webhook delivery gateway with HMAC-SHA256 signing and token-bucket rate limiting.
+paths:
+  /health:
+    get:
+      summary: Service health check
+      responses:
+        "200":
+          description: Service healthy
+  /v1/endpoints:
+    get:
+      summary: List registered webhook endpoints
+      responses:
+        "200":
+          description: Endpoint list
+    post:
+      summary: Register a webhook subscriber endpoint
+      responses:
+        "201":
+          description: Endpoint created
+  /v1/events:
+    post:
+      summary: Emit an event to matching subscribers with signed retry delivery
+      responses:
+        "202":
+          description: Delivery summary
+  /v1/deliveries:
+    get:
+      summary: Query persisted delivery attempts and dead-letter status
+      responses:
+        "200":
+          description: Delivery log records
+  /v1/verify:
+    post:
+      summary: Verify an X-Relay-Signature header in constant time
+      responses:
+        "200":
+          description: Valid signature
+        "401":
+          description: Invalid or expired signature
